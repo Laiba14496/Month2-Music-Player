@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIDE A — Player</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="deck">
+
+  <!-- LEFT: turntable / now playing -->
+  <section class="platter-panel">
+    <div class="brand">
+      <span class="brand-mark">SIDE A</span>
+      <span class="brand-sub">Field Recordings &amp; Loops</span>
+    </div>
+
+    <div class="turntable">
+      <div class="tonearm" id="tonearm"></div>
+      <div class="vinyl" id="vinyl">
+        <div class="vinyl-label">
+          <div class="label-title" id="labelTitle">—</div>
+          <div class="label-artist" id="labelArtist">—</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="now-playing">
+      <div class="np-title" id="npTitle">Nothing queued</div>
+      <div class="np-meta" id="npMeta">Pick a track from the sleeve →</div>
+
+      <div class="progress-row">
+        <span class="time" id="timeElapsed">0:00</span>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <span class="time" id="timeTotal">0:00</span>
+      </div>
+
+      <div class="controls">
+        <button class="ctrl-btn" id="prevBtn" title="Previous" aria-label="Previous track">⏮</button>
+        <button class="ctrl-btn play" id="playBtn" title="Play/Pause" aria-label="Play or pause">▶</button>
+        <button class="ctrl-btn" id="nextBtn" title="Next" aria-label="Next track">⏭</button>
+      </div>
+
+      <div class="volume-row">
+        <span class="vol-icon">♪</span>
+        <input type="range" id="volume" min="0" max="100" value="60">
+        <span class="vol-value" id="volValue">60</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGHT: sleeve / track list -->
+  <section class="sleeve-panel">
+    <div class="sleeve-head">
+      <h1>THE SLEEVE</h1>
+      <input type="text" id="searchInput" placeholder="Search title or artist…">
+    </div>
+
+    <div class="genre-tabs" id="genreTabs"></div>
+
+    <ul class="track-list" id="trackList"></ul>
+    <div class="no-results" id="noResults">— NO TRACKS MATCH —</div>
+  </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
